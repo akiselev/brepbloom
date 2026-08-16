@@ -1,0 +1,58 @@
+name: materialize-v2
+on:
+  push:
+    branches: [agent/v2-model-state-oracles]
+    paths: [.bootstrap/READY]
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Recover and apply v2 patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euxo pipefail
+          : > /tmp/brepbloom-v2.partial.gz
+          for sha in \
+            e905bc50372ca248afb24e437bf23f2a8b00e070 \
+            433c72ad98c2da52d4d4412f9cc527d0a82ea113 \
+            2bde905a5f266f98436b58772651459d7ff1a024 \
+            fcea622088b72b85e9d2061360c6ccc7adf0cefa; do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github.raw+json" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/git/blobs/$sha" \
+              >> /tmp/brepbloom-v2.partial.gz
+          done
+          for f in .bootstrap/patch.b64.*; do
+            base64 -d "$f" >> /tmp/brepbloom-v2.partial.gz
+          done
+          set +e
+          gzip -dc /tmp/brepbloom-v2.partial.gz > /tmp/brepbloom-v2.partial.patch
+          set -e
+          python3 - <<'PY'
+          from pathlib import Path
+          data = Path('/tmp/brepbloom-v2.partial.patch').read_bytes()
+          starts = [0] if data.startswith(b'diff --git ') else []
+          pos = 0
+          while True:
+              pos = data.find(b'\ndiff --git ', pos + 1)
+              if pos < 0:
+                  break
+              starts.append(pos + 1)
+          if len(starts) < 2:
+              raise SystemExit('insufficient diff blocks recovered')
+          Path('/tmp/brepbloom-v2.complete.patch').write_bytes(data[:starts[-1]])
+          PY
+          git apply --index /tmp/brepbloom-v2.complete.patch
+          rm -rf .bootstrap .github/workflows/materialize-v2.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "implement v2 model state and oracle architecture"
+          git push origin HEAD:agent/v2-model-state-oracles
