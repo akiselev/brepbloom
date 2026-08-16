@@ -1,0 +1,10 @@
+[package]
+name = "brepbloom-ir"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Typed, kernel-independent CAD construction program IR for BrepBloom"
+
+[lints]
+workspace = true

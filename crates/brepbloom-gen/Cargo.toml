@@ -1,0 +1,14 @@
+[package]
+name = "brepbloom-gen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Corpus-guided CAD program generation, mutation, crossover, and repair"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+brepbloom-corpus = { path = "../brepbloom-corpus" }
+
+[lints]
+workspace = true

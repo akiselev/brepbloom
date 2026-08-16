@@ -1,0 +1,13 @@
+[package]
+name = "brepbloom-corpus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Corpus statistics and motif mining for BrepBloom"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+
+[lints]
+workspace = true

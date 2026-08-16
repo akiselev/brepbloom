@@ -1,0 +1,15 @@
+[package]
+name = "brepbloom-reduce"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Delta-debugging and parameter shrinking for failing CAD programs"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+brepbloom-gen = { path = "../brepbloom-gen" }
+brepbloom-backend = { path = "../brepbloom-backend" }
+
+[lints]
+workspace = true

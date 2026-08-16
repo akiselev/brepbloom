@@ -1,0 +1,10 @@
+/target
+/.brepbloom
+*.bbtrace
+*.xt
+*.x_t
+*.stl
+*.obj
+*.step
+*.stp
+.DS_Store

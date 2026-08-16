@@ -1,0 +1,15 @@
+[package]
+name = "brepbloom-search"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Backend-guided evolutionary search for valid, complex CAD programs"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+brepbloom-gen = { path = "../brepbloom-gen" }
+brepbloom-backend = { path = "../brepbloom-backend" }
+
+[lints]
+workspace = true

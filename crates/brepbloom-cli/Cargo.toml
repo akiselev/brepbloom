@@ -1,0 +1,21 @@
+[package]
+name = "brepbloom"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Generate, mutate, validate, reduce, and mine CAD construction programs"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+brepbloom-cadfs = { path = "../brepbloom-cadfs" }
+brepbloom-corpus = { path = "../brepbloom-corpus" }
+brepbloom-gen = { path = "../brepbloom-gen" }
+brepbloom-backend = { path = "../brepbloom-backend" }
+brepbloom-diff = { path = "../brepbloom-diff" }
+brepbloom-reduce = { path = "../brepbloom-reduce" }
+brepbloom-search = { path = "../brepbloom-search" }
+brepbloom-dataset = { path = "../brepbloom-dataset" }
+
+[lints]
+workspace = true

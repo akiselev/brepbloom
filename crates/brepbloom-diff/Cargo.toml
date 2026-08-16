@@ -1,0 +1,14 @@
+[package]
+name = "brepbloom-diff"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Differential B-rep execution trace comparison for BrepBloom"
+
+[dependencies]
+brepbloom-backend = { path = "../brepbloom-backend" }
+brepbloom-ir = { path = "../brepbloom-ir" }
+
+[lints]
+workspace = true

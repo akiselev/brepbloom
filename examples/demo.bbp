@@ -1,0 +1,8 @@
+BBP/1
+META	name=demo_bracket
+META	source=handwritten%20BrepBloom%20example
+FEATURE	id=1	name=base_profile	kind=sketch	plane=xy	entities=line|-12,-8|12,-8|false;line|12,-8|12,8|false;line|12,8|-12,8|false;line|-12,8|-12,-8|false
+FEATURE	id=2	name=base_extrude	kind=extrude	profile=created:1:face	direction=0,0,1	depth=8	op=new
+FEATURE	id=3	name=edge_round	kind=fillet	edges=edges:2	radius=0.8
+FEATURE	id=4	name=center_hole	kind=hole	targets=body:3	points=0,0,8	direction=0,0,-1	diameter=5	depth=12
+FEATURE	id=5	name=move	kind=transform	entities=body:4	transform=translate:2,0,0	copy=false

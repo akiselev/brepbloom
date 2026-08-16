@@ -1,0 +1,13 @@
+[package]
+name = "brepbloom-cadfs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "CADFS/FeatureScript importer for BrepBloom"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "brepbloom-backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Execution protocol and external CAD backend harness for BrepBloom"
+
+[dependencies]
+brepbloom-ir = { path = "../brepbloom-ir" }
+
+[lints]
+workspace = true
